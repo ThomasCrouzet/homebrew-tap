@@ -8,8 +8,8 @@
 # the disk image from that prerelease, and livecheck matches the same
 # desktop-v tag, so a stable v tag cannot hide a newer desktop build.
 cask "deckmark" do
-  version "2.8.1"
-  sha256 "772b1b6f429c36fc8f0d500ae740e03ecd85dbb462f5cacfab98192bdc25c35b"
+  version "2.8.2"
+  sha256 "ad52ac649bb1616ae72e173f0f342d4215502c89ff084f306b22e9a6ad970851"
 
   url "https://github.com/ThomasCrouzet/deckmark/releases/download/desktop-v#{version}/DeckMark_#{version}_macOS_Apple-Silicon.dmg"
   name "DeckMark"
