@@ -4,21 +4,21 @@
 # version and the checksum and writes the result to Casks/deckmark.rb in the
 # tap repository. Do not edit the cask in the tap repository by hand.
 #
-# The release tag is a prerelease that carries the installers. The cask reads
-# the disk image from that prerelease, and livecheck matches the same
-# desktop-v tag, so a stable v tag cannot hide a newer desktop build.
+# The stable v<version> release carries the source and the installers. The cask
+# reads the disk image from that release, and livecheck follows the stable v
+# tags only.
 cask "deckmark" do
-  version "2.8.2"
-  sha256 "ad52ac649bb1616ae72e173f0f342d4215502c89ff084f306b22e9a6ad970851"
+  version "3.0.0"
+  sha256 "8c06a2e5ae13e39bdbf257cd68f3115293e14b52dfbefb3dcfcf9f84745919d0"
 
-  url "https://github.com/ThomasCrouzet/deckmark/releases/download/desktop-v#{version}/DeckMark_#{version}_macOS_Apple-Silicon.dmg"
+  url "https://github.com/ThomasCrouzet/deckmark/releases/download/v#{version}/DeckMark_#{version}_macOS_Apple-Silicon.dmg"
   name "DeckMark"
   desc "Local-first Markdown workspace for notes and slide decks"
   homepage "https://www.deckmark.dev/"
 
   livecheck do
     url "https://github.com/ThomasCrouzet/deckmark/releases"
-    regex(/^desktop-v?(\d+(?:\.\d+)+)$/i)
+    regex(/^v(\d+(?:\.\d+)+)$/i)
     strategy :github_releases do |json, regex|
       json.filter_map do |release|
         next if release["draft"]
