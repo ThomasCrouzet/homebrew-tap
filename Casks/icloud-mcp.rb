@@ -5,11 +5,16 @@
 # repository. Do not edit the cask in the tap repository by hand.
 #
 # The archive holds the signed icloud-mcp binary and the signed, notarized
-# IcloudMcpReminders.app. The app stanza puts the helper in /Applications,
-# where the server looks for it after the folder of its own binary.
+# IcloudMcpHelper.app. The app stanza puts the helper in /Applications, where
+# the server looks for it after the folder of its own binary.
+#
+# An upgrade from a release before v1.9 removes IcloudMcpReminders.app, the
+# previous helper app, with the uninstall stanza. Homebrew runs the uninstall
+# stanza of the installed version before it installs the new one. A manual copy
+# in ~/Applications stays in place.
 cask "icloud-mcp" do
-  version "1.5.0"
-  sha256 "90197d263bb73ac5ece29e7e114f0d8f79f3c1acb664f9fa1f51aef9f34e268c"
+  version "1.9.0"
+  sha256 "f3c3af099ed4ce8483da605e305da80066170fd416ded31f930cbc3a6d91223d"
 
   url "https://github.com/ThomasCrouzet/icloud-mcp/releases/download/v#{version}/icloud-mcp-v#{version}-darwin-arm64.tar.gz"
   name "icloud-mcp"
@@ -24,15 +29,19 @@ cask "icloud-mcp" do
   depends_on arch: :arm64
   depends_on macos: :sonoma
 
-  app "IcloudMcpReminders.app"
+  app "IcloudMcpHelper.app"
   binary "icloud-mcp"
 
-  uninstall quit: "io.github.thomascrouzet.icloud-mcp.reminders"
+  uninstall quit: "io.github.thomascrouzet.icloud-mcp.helper",
+            delete: "/Applications/IcloudMcpReminders.app"
 
   caveats <<~EOS
     Reminders stay off until you enable them. To grant access once, run this
     command at the Mac, then accept the macOS prompt:
-      icloud-mcp reminders authorize
-    Setup and the other domains: https://thomascrouzet.github.io/icloud-mcp/reminders/
+      icloud-mcp helper authorize reminders
+    An upgrade from an earlier release needs one new Reminders grant, because
+    the helper is a new app.
+    Setup and the other domains:
+    https://thomascrouzet.github.io/icloud-mcp/macos-helper/
   EOS
 end
