@@ -13,12 +13,12 @@
 # stanza of the installed version before it installs the new one. A manual copy
 # in ~/Applications stays in place.
 cask "icloud-mcp" do
-  version "1.9.0"
-  sha256 "f3c3af099ed4ce8483da605e305da80066170fd416ded31f930cbc3a6d91223d"
+  version "1.10.0"
+  sha256 "3db6e0e5add6614877cc94e1d6645a21863fd34df6bfbf61ad7b72ae5fe3864c"
 
   url "https://github.com/ThomasCrouzet/icloud-mcp/releases/download/v#{version}/icloud-mcp-v#{version}-darwin-arm64.tar.gz"
   name "icloud-mcp"
-  desc "MCP server for iCloud Calendar, Reminders, Contacts and Mail"
+  desc "MCP server for iCloud Calendar, Contacts, Mail, Reminders, Drive and Photos"
   homepage "https://thomascrouzet.github.io/icloud-mcp/"
 
   livecheck do
@@ -36,11 +36,14 @@ cask "icloud-mcp" do
             delete: "/Applications/IcloudMcpReminders.app"
 
   caveats <<~EOS
-    Reminders stay off until you enable them. To grant access once, run this
-    command at the Mac, then accept the macOS prompt:
-      icloud-mcp helper authorize reminders
-    An upgrade from an earlier release needs one new Reminders grant, because
-    the helper is a new app.
+    Reminders, iCloud Drive and Photos stay off until you grant access. Run
+    this command at the Mac, in your logged-in session, then accept each macOS
+    prompt:
+      icloud-mcp helper authorize
+    To grant one domain only, add its name:
+      icloud-mcp helper authorize photos
+    A domain that you leave out keeps its tools off, and you can run the
+    command again later.
     Setup and the other domains:
     https://thomascrouzet.github.io/icloud-mcp/macos-helper/
   EOS
