@@ -13,8 +13,8 @@
 # stanza of the installed version before it installs the new one. A manual copy
 # in ~/Applications stays in place.
 cask "icloud-mcp" do
-  version "1.13.0"
-  sha256 "82d14fb1695fff6d1aa203e1b787edb22927bd9b3837d5ba1cd59a0d04e9a61a"
+  version "1.14.0"
+  sha256 "881a7d2c2fba68a9c67f2d7d0bb26d73f1f5e6d871dc295cf04dcb0b5c972fc2"
 
   url "https://github.com/ThomasCrouzet/icloud-mcp/releases/download/v#{version}/icloud-mcp-v#{version}-darwin-arm64.tar.gz"
   name "icloud-mcp"
