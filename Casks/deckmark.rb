@@ -8,8 +8,8 @@
 # reads the disk image from that release, and livecheck follows the stable v
 # tags only.
 cask "deckmark" do
-  version "3.1.0"
-  sha256 "e53e1d92b271970e1bab92542561d2bf61f84da82b2f8e84a05df35a25eed6c4"
+  version "4.0.0"
+  sha256 "a96ac45a3f74b417471c1b190617b81aa3a32d54a9113baf6a31a8d77beba63d"
 
   url "https://github.com/ThomasCrouzet/deckmark/releases/download/v#{version}/DeckMark_#{version}_macOS_Apple-Silicon.dmg"
   name "DeckMark"
