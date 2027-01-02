@@ -19,10 +19,10 @@
 # stanza of the installed version before it installs the new one. A manual copy
 # in ~/Applications stays in place.
 cask "icloud-mcp" do
-  version "1.16.0"
+  version "1.17.0"
 
   on_macos do
-    sha256 "f15f64b2d7e27c98dd277eaf4b990861cfd6913a2de17219802c22e1cd59cccb"
+    sha256 "10e50bc9b68c10960aa03de9a1fd8c40840282106c861b19eda17ae82425ca93"
 
     url "https://github.com/ThomasCrouzet/icloud-mcp/releases/download/v#{version}/icloud-mcp-v#{version}-darwin-arm64.tar.gz"
 
@@ -49,12 +49,12 @@ cask "icloud-mcp" do
   end
   on_linux do
     on_arm do
-      sha256 "8467009b8760dcbc9fa9b9ebfd0666b627e0682bc5813615fe3e9576c4c50737"
+      sha256 "528f745e76ed070e573f460c14b13a46e7f4bfba6aeb8991fc244a95a0bedffe"
 
       url "https://github.com/ThomasCrouzet/icloud-mcp/releases/download/v#{version}/icloud-mcp-v#{version}-linux-arm64.tar.gz"
     end
     on_intel do
-      sha256 "5aaa2896913f006061db0c4a8cab79e484c5e0deb06ef9837a3672e73b26ae8b"
+      sha256 "59053592d928fac378dcf9e8730df44b5fae8f514d03ad3e580df86fdc7a7a3b"
 
       url "https://github.com/ThomasCrouzet/icloud-mcp/releases/download/v#{version}/icloud-mcp-v#{version}-linux-amd64.tar.gz"
     end
